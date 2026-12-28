@@ -6,7 +6,10 @@ export const commonsPageUrl = (file) =>
 const plainText = (html) =>
   new DOMParser().parseFromString(html ?? '', 'text/html').body.textContent.trim().slice(0, 80);
 
-/** Looks up the address, author and licence of photos on Wikimedia Commons. */
+/**
+ * Looks up the address, author and licence of photos on Wikimedia Commons.
+ * Show them with crossOrigin="anonymous": then Wikimedia cannot set cookies, as the welcome window promises.
+ */
 export async function fetchCommonsPhotos(photos, width = 960) {
   const query = new URLSearchParams({
     action: 'query',

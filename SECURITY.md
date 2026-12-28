@@ -6,5 +6,5 @@ Please do not open a public issue for a security problem. Send a [private report
 what you found, how to repeat it, and what it could lead to. This is a hobby project, so an answer may take a week or
 two.
 
-PhenTi has no server, accounts or cookies. It keeps saved places in the visitor's browser and loads photos from
-Wikimedia Commons.
+PhenTi has no accounts or cookies. It keeps saved places in the visitor's browser and loads photos from Wikimedia
+Commons. The only backend is `worker/`, which stores suggestions; its README lists what protects it.

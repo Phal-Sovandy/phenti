@@ -95,7 +95,7 @@ function pinSize(view, compact) {
 }
 
 /** The corner that ZoomControls covers on a phone, where names would be hidden. */
-const zoomButtonsBox = ({ width, height }) => [width - 64, height - 286, width, height - 90];
+const zoomButtonsBox = ({ width, height }) => [width - 64, height - 333, width, height - 90];
 
 const boxOf = (m) => [m.x - m.halfWidth, m.y - m.above, m.x + m.halfWidth, m.y + m.below];
 const overlaps = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];

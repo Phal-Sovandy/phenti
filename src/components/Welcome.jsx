@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PLACES } from '../data/places.js';
+import { SUGGESTIONS_ON } from '../data/suggestions.js';
 import { AUTHOR, WELCOME_PHOTOS } from '../data/welcome.js';
 import { fetchCommonsPhotos } from '../lib/commons.js';
 import { assetUrl } from '../lib/utils.js';
@@ -44,6 +45,8 @@ function GoodToKnow() {
       <p>
         No account, ads, cookies or tracking. Saved places stay in this browser. Photos come from Wikimedia Commons, so
         its servers see your visit, as this site’s host does. Outside links follow their own policies.
+        {SUGGESTIONS_ON &&
+          ' If you send a suggestion, Cloudflare checks that you are human and stores what you wrote for the maker.'}
       </p>
       <h3>Before you travel</h3>
       <p>
@@ -84,7 +87,7 @@ function MadeBy() {
 function Photo({ photo, step }) {
   return (
     <div className={styles.photo}>
-      {photo && <img key={step} className={styles.picture} src={photo.src} alt={photo.caption} />}
+      {photo && <img crossOrigin="anonymous" key={step} className={styles.picture} src={photo.src} alt={photo.caption} />}
       <img className={styles.logo} src={assetUrl('logo.svg')} alt="" />
       {photo && (
         <p>
@@ -110,7 +113,8 @@ function Steps({ onClose }) {
     fetchCommonsPhotos(WELCOME_PHOTOS)
       .then((found) => {
         if (!current) return;
-        for (const { src } of found) new Image().src = src; // so the next steps appear at once
+        // So the next steps appear at once.
+        for (const { src } of found) Object.assign(new Image(), { crossOrigin: 'anonymous', src });
         setPhotos(found);
       })
       .catch(() => {}); // the logo stays on its green background

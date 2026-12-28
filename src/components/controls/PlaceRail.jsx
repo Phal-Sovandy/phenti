@@ -34,7 +34,7 @@ export default function PlaceRail() {
         const { color } = CATEGORIES[place.category];
         return (
           <button key={place.id} type="button" style={{ '--category': color }} aria-current={place.id === selectedId} onClick={() => selectPlace(place.id)}>
-            {photos[place.id] && <img src={photos[place.id]} alt="" loading="lazy" draggable="false" />}
+            {photos[place.id] && <img crossOrigin="anonymous" src={photos[place.id]} alt="" loading="lazy" draggable="false" />}
             <span className={styles.icon}>
               <CategoryIcon category={place.category} cutout={color} size={13} />
             </span>

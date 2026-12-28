@@ -5,7 +5,7 @@
   "description": "An interactive 3D map of places to visit in Cambodia",
   "author": "Phal Sovandy",
   "license": "MIT",
-  "homepage": "https://phal-sovandy.github.io/phenti/",
+  "homepage": "https://phenti.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Phal-Sovandy/phenti.git"

@@ -7,7 +7,7 @@ import styles from './Gallery.module.css';
 function Photo({ photo, placeName }) {
   return (
     <figure>
-      <img src={photo.src} alt={`${photo.caption}, ${placeName}`} />
+      <img crossOrigin="anonymous" src={photo.src} alt={`${photo.caption}, ${placeName}`} />
       <figcaption>
         {photo.caption}
         <small>

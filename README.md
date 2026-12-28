@@ -1,12 +1,12 @@
 # PhenTi (ផែនទី)
 
-[![Deploy](https://github.com/Phal-Sovandy/phenti/actions/workflows/deploy.yml/badge.svg)](https://github.com/Phal-Sovandy/phenti/actions/workflows/deploy.yml)
+[![Checks](https://github.com/Phal-Sovandy/phenti/actions/workflows/ci.yml/badge.svg)](https://github.com/Phal-Sovandy/phenti/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-1e7145.svg)](LICENSE)
 
 Cambodia above the clouds: an interactive map of places to visit, made with React and Three.js.
 The name is Khmer for “map”.
 
-**[Open the map](https://phal-sovandy.github.io/phenti/)**
+**[Open the map](https://phenti.vercel.app)**
 
 ![The whole map: Cambodia between clouds, with temple models and coloured pins](docs/map.jpg)
 
@@ -33,11 +33,13 @@ npm run lint
 npm run build    # writes the finished site to dist/
 ```
 
-## Put your own copy online with GitHub Pages
+## Put your own copy online with Vercel
 
 1. Fork this repository.
-2. In the repository, open Settings > Pages and set Source to **GitHub Actions**.
-3. Every push now tests, builds and publishes the site (`.github/workflows/deploy.yml`).
+2. In Vercel, choose Add New > Project and import the fork. `vercel.json` has the settings.
+3. Every push to `main` now publishes the site, and every pull request gets its own preview.
+
+Without GitHub, run `npx vercel --prod` in this folder. The build also works on any other static host.
 
 ## Common changes
 
@@ -48,6 +50,7 @@ npm run build    # writes the finished site to dist/
 | Change how often planes and birds dive through the clouds | `DIVES` in `src/data/flyers.js` |
 | Change how many boats and ships there are, their size or speed | `src/data/boats.js` |
 | Change the welcome window | `src/components/Welcome.jsx`, its photos in `src/data/welcome.js` |
+| Set up the suggestion form | `worker/README.md`, `src/data/suggestions.js` |
 | Add a category | `src/data/categories.js`, its colour in `src/styles/global.css`, its icon in `src/components/CategoryIcon.jsx` |
 | Update the travel advice date | `src/data/travelAdvice.js` |
 | Change colours or fonts | `src/styles/global.css` |
@@ -73,6 +76,7 @@ src/
     flyers/       Three.js canvas above the markers: 3D planes and birds
     controls/     title, search, filters, zoom buttons, list of places
     panel/        details, gallery, about
+worker/         Cloudflare backend for the suggestion form
 public/
   map/          the land picture, cut into tiles for three zoom levels, and the cloud images
   models/       planes and birds

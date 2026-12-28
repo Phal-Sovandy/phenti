@@ -1,5 +1,6 @@
 import { CATEGORIES } from '../../data/categories.js';
 import { PLACES } from '../../data/places.js';
+import { SUGGESTIONS_ON } from '../../data/suggestions.js';
 import { useCommonsPhotos } from '../../hooks/useCommonsPhotos.js';
 import { commonsPageUrl } from '../../lib/commons.js';
 import { useMapStore } from '../../store/useMapStore.js';
@@ -71,6 +72,7 @@ function SaveButton({ place }) {
 
 export default function PlaceDetails({ place }) {
   const selectPlace = useMapStore((state) => state.selectPlace);
+  const openSuggest = useMapStore((state) => state.openSuggest);
   const { status, photos } = useCommonsPhotos(place);
   const next = nextPlace(place);
   const { single, color } = CATEGORIES[place.category];
@@ -114,7 +116,11 @@ export default function PlaceDetails({ place }) {
         <h3>Plan your visit</h3>
         <Facts place={place} />
         {status === 'failed' && <PhotoLinks photos={place.photos} />}
-
+        {SUGGESTIONS_ON && (
+          <button type="button" className={styles.linkButton} onClick={() => openSuggest(place.id)}>
+            Something wrong or missing? Tell us
+          </button>
+        )}
       </div>
       <div className={styles.actions}>
         <a

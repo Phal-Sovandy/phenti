@@ -9,6 +9,7 @@ export const useMapStore = create((set, get) => ({
   selectedId: null,
   aboutOpen: false,
   welcomeOpen: isFirstVisit(),
+  suggestFor: null,
   savedIds: loadSaved(),
 
   setCategory: (category) => set({ category }),
@@ -20,6 +21,8 @@ export const useMapStore = create((set, get) => ({
     rememberVisit();
     set({ welcomeOpen: false });
   },
+  openSuggest: (suggestFor = 'map') => set({ suggestFor }),
+  closeSuggest: () => set({ suggestFor: null }),
   setSaved: (savedIds) =>
     set(({ category }) => ({ savedIds, category: category === 'saved' && !savedIds.length ? 'all' : category })),
   toggleSaved: (id) => {

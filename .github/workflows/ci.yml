@@ -1,7 +1,9 @@
-# Checks every pull request. Pushes to main are checked by deploy.yml.
+# Checks every pull request and every push to main. Vercel publishes the site by itself.
 name: Checks
 on:
   pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:

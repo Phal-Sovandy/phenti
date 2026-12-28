@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- Suggestions for a new place have a name, a Google Maps location and a description
+- Dragging and pinching also work when a finger lands on a pin, model or name
+- Links to the code and to technical problem reports on GitHub
+- Stricter security headers, and stronger limits in the suggestion backend
+- A switch between the map and a page of cards
+- Filter places by province, together with a category
+- The suggestion form explains how to send photos with a Google Drive link
+- Suggestions for a new place have a name, a province, a Google Maps location and a description
 - The suggestion window shows the map, and a place page asks only for corrections
 - The site is always light, with white-smoke panels
 - Each place has a report button and says that its text was written with AI

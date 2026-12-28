@@ -70,16 +70,16 @@ describe('isDot', () => {
   const minor = { id: 'small-place', category: 'nature', minor: true };
 
   it('shows minor places as dots until the map is zoomed in', () => {
-    expect(isDot({ ...minor, minor: undefined }, view, 'all', null)).toBe(false);
-    expect(isDot(minor, view, 'all', null)).toBe(true);
+    expect(isDot({ ...minor, minor: undefined }, view, false, null)).toBe(false);
+    expect(isDot(minor, view, false, null)).toBe(true);
     view.zoomAt(2);
-    expect(isDot(minor, view, 'all', null)).toBe(false);
+    expect(isDot(minor, view, false, null)).toBe(false);
     view.zoomAt(0.5);
   });
 
   it('gives them a pin when they or their category are chosen', () => {
-    expect(isDot(minor, view, 'nature', null)).toBe(false);
-    expect(isDot(minor, view, 'all', 'small-place')).toBe(false);
+    expect(isDot(minor, view, true, null)).toBe(false);
+    expect(isDot(minor, view, false, 'small-place')).toBe(false);
   });
 });
 

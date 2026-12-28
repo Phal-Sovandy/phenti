@@ -13,7 +13,7 @@
   "bugs": "https://github.com/Phal-Sovandy/phenti/issues",
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.19"
   },
   "scripts": {
     "dev": "vite",

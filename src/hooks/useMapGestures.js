@@ -3,6 +3,7 @@ import { mapView } from '../lib/mapView.js';
 import { clamp } from '../lib/utils.js';
 
 const KEY_STEP = 90;
+const TAP_DISTANCE = 8; // pixels that a finger may slip during a tap
 const ARROWS = {
   ArrowLeft: [KEY_STEP, 0],
   ArrowRight: [-KEY_STEP, 0],
@@ -17,17 +18,35 @@ export function useMapGestures(ref) {
     const fingers = new Map();
     const onMarker = (event) => event.target.closest('button');
 
-    const pointerDown = (event) => {
-      if (onMarker(event)) return;
-      element.setPointerCapture(event.pointerId);
-      fingers.set(event.pointerId, [event.clientX, event.clientY]);
+    let dragging = false; // stays true until the next touch, to tell a drag from a tap
+
+    const startDrag = () => {
+      dragging = true;
       element.dataset.dragging = '';
+      for (const id of fingers.keys()) element.setPointerCapture(id);
+    };
+
+    // A finger may come down anywhere, also on a pin or a name, which cover much of the map on a phone.
+    // On those it is a tap until it moves or a second finger joins.
+    const pointerDown = (event) => {
+      if (event.button) return;
+      if (!fingers.size) dragging = false;
+      fingers.set(event.pointerId, [event.clientX, event.clientY]);
+      if (dragging || fingers.size > 1 || !onMarker(event)) startDrag();
     };
 
     const pointerMove = (event) => {
       const last = fingers.get(event.pointerId);
       if (!last) return;
+      if (!event.buttons) {
+        pointerUp(event); // the button was released outside the map
+        return;
+      }
       const now = [event.clientX, event.clientY];
+      if (!dragging) {
+        if (Math.hypot(now[0] - last[0], now[1] - last[1]) < TAP_DISTANCE) return;
+        startDrag();
+      }
       const other = [...fingers].find(([id]) => id !== event.pointerId)?.[1];
       if (other) {
         mapView.panBy((now[0] - last[0]) / 2, (now[1] - last[1]) / 2);
@@ -45,6 +64,11 @@ export function useMapGestures(ref) {
       if (!fingers.size) delete element.dataset.dragging;
     };
 
+    // The end of a drag must not open the place under the finger. Clicks from the keyboard have no detail.
+    const click = (event) => {
+      if (dragging && event.detail && onMarker(event)) event.stopPropagation();
+    };
+
     const wheel = (event) => {
       event.preventDefault();
       const distance = clamp(event.deltaY * (event.deltaMode ? 18 : 1), -160, 160);
@@ -56,7 +80,7 @@ export function useMapGestures(ref) {
     };
 
     const keyDown = (event) => {
-      if (event.target !== document.body) return;
+      if (event.target !== document.body || element.inert) return;
       if (ARROWS[event.key]) mapView.panBy(...ARROWS[event.key]);
       else if (event.key === '+' || event.key === '=') mapView.zoomAt(1.4);
       else if (event.key === '-') mapView.zoomAt(1 / 1.4);
@@ -66,6 +90,7 @@ export function useMapGestures(ref) {
     element.addEventListener('pointermove', pointerMove);
     element.addEventListener('pointerup', pointerUp);
     element.addEventListener('pointercancel', pointerUp);
+    element.addEventListener('click', click, true);
     element.addEventListener('wheel', wheel, { passive: false });
     element.addEventListener('dblclick', doubleClick);
     window.addEventListener('keydown', keyDown);
@@ -74,6 +99,7 @@ export function useMapGestures(ref) {
       element.removeEventListener('pointermove', pointerMove);
       element.removeEventListener('pointerup', pointerUp);
       element.removeEventListener('pointercancel', pointerUp);
+      element.removeEventListener('click', click, true);
       element.removeEventListener('wheel', wheel);
       element.removeEventListener('dblclick', doubleClick);
       window.removeEventListener('keydown', keyDown);

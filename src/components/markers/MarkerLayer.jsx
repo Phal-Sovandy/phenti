@@ -17,6 +17,8 @@ const DOTS_HIDE_AFTER = 5000; // milliseconds without any movement, touch or key
  */
 export default function MarkerLayer() {
   const category = useMapStore((state) => state.category);
+  const province = useMapStore((state) => state.province);
+  const filtered = category !== 'all' || province !== 'all';
   const selectedId = useMapStore((state) => state.selectedId);
   // Bookmarks only matter here while they are the filter.
   const savedIds = useMapStore((state) => (state.category === 'saved' ? state.savedIds : null));
@@ -26,10 +28,10 @@ export default function MarkerLayer() {
 
   const places = useMemo(
     () => {
-      const chosen = filterPlaces(category, savedIds);
+      const chosen = filterPlaces(category, savedIds, province);
       return PLACES.filter((place) => chosen.includes(place) || place.id === selectedId);
     },
-    [category, savedIds, selectedId],
+    [category, savedIds, province, selectedId],
   );
 
   useLayoutEffect(() => {
@@ -40,7 +42,7 @@ export default function MarkerLayer() {
       layer.current.style.setProperty('--model-size', `${modelSizeFor(mapView)}px`);
       const dots = [];
       const fullSize = places.filter((place) => {
-        const dot = isDot(place, mapView, category, selectedId);
+        const dot = isDot(place, mapView, filtered, selectedId);
         const button = element('marker', place.id);
         button.toggleAttribute('data-dot', dot);
         if (dot) {
@@ -67,7 +69,7 @@ export default function MarkerLayer() {
 
     update();
     return mapView.subscribe(update);
-  }, [places, category, selectedId]);
+  }, [places, filtered, selectedId]);
 
   // Names change width when the web font arrives.
   useEffect(() => {

@@ -60,7 +60,7 @@
 .khmerName { max-width: 190px; font-size: 20px; line-height: 1.5; overflow-wrap: anywhere; text-align: right; color: var(--accent); }
 
 /* With less room the search box gives up its width first, and takes it back while in use. */
-@container header (max-width: 1102px) {
+@container header (max-width: 1148px) {
   .search { flex: 0 1000 165px; min-width: 48px; }
   .search:focus-within { min-width: 165px; }
   /* 187px is the logo and the gap after it, so the list ends where the bar does. */

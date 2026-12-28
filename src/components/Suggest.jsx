@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { findPlace } from '../data/places.js';
+import { ALL_PROVINCES } from '../data/provinces.js';
 import { MAIN_KINDS, SUGGESTIONS, SUGGESTION_KINDS } from '../data/suggestions.js';
+import { GITHUB } from '../data/welcome.js';
 import { readMapsLocation } from '../lib/mapsLocation.js';
 import { loadTurnstile, sendSuggestion } from '../lib/suggestions.js';
 import { useMapStore } from '../store/useMapStore.js';
@@ -84,11 +86,24 @@ function Form({ place, kind, onKind, onSent }) {
         </fieldset>
       )}
       {kind === 'place' && (
-        <div className={styles.pair}>
-          <label className={styles.field}>
-            Name of the place
-            <input name="newPlace" required maxLength={80} autoComplete="off" />
-          </label>
+        <>
+          <div className={styles.pair}>
+            <label className={styles.field}>
+              Name of the place
+              <input name="newPlace" required maxLength={80} autoComplete="off" />
+            </label>
+            <label className={styles.field}>
+              Province
+              <select name="province" required defaultValue="">
+                <option value="" disabled>
+                  Choose
+                </option>
+                {ALL_PROVINCES.map((name) => (
+                  <option key={name}>{name}</option>
+                ))}
+              </select>
+            </label>
+          </div>
           <label className={styles.field}>
             Google Maps location
             <input
@@ -100,7 +115,7 @@ function Form({ place, kind, onKind, onSent }) {
               onChange={checkLocation}
             />
           </label>
-        </div>
+        </>
       )}
       <label className={`${styles.field} ${styles.message}`}>
         {field}
@@ -111,8 +126,12 @@ function Form({ place, kind, onKind, onSent }) {
           maxLength={1000}
           rows={3}
           placeholder={hint}
+          aria-describedby="suggest-photos"
         />
       </label>
+      <p id="suggest-photos" className={styles.photos}>
+        Have photos? Put them on Google Drive, share them with “Anyone with the link”, and paste the link in your message.
+      </p>
       <label className={styles.field}>
         <span>
           Your name <small>(optional)</small>
@@ -128,7 +147,12 @@ function Form({ place, kind, onKind, onSent }) {
       <button type="submit" className={styles.send} disabled={sending || !token}>
         {sending ? 'Sending…' : 'Send'}
       </button>
-      <p className={styles.note}>Only the maker of this map reads it. Please leave out private details.</p>
+      <p className={styles.note}>
+        Only the maker of this map reads it. Please leave out private details. Is the site not working right?{' '}
+        <a href={GITHUB.bug} target="_blank" rel="noopener noreferrer">
+          Report it on GitHub
+        </a>
+      </p>
     </form>
   );
 }

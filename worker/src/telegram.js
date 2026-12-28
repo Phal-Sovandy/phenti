@@ -5,7 +5,7 @@ const SITE = 'https://phenti.vercel.app';
  * Tells the maker about a new suggestion. Does nothing until Telegram is set up ("npm run telegram").
  * It never throws: the suggestion is already stored, so a problem here must not reach the visitor.
  */
-export async function notify({ kind, placeId, name, message, newPlace, location }, env) {
+export async function notify({ kind, placeId, name, message, newPlace, province, location }, env) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
   const title = `${KIND_NAMES[kind]}${name ? ` from ${name}` : ''}`;
   try {
@@ -15,7 +15,9 @@ export async function notify({ kind, placeId, name, message, newPlace, location 
       body: JSON.stringify({
         chat_id: env.TELEGRAM_CHAT_ID,
         // Without parse_mode this is plain text, so visitors cannot format it or hide links in it.
-        text: [title, newPlace, location, placeId && `${SITE}/#${placeId}`, '', message].filter((line) => line !== null).join('\n'),
+        text: [title, newPlace, province, location, placeId && `${SITE}/#${placeId}`, '', message]
+          .filter((line) => line !== null)
+          .join('\n'),
         link_preview_options: { is_disabled: true },
       }),
       signal: AbortSignal.timeout(10_000),

@@ -9,7 +9,7 @@ Corrections are as welcome as code, especially from people who know the places.
 ## Change something
 
 1. Fork the repository and make a branch.
-2. Run `npm install`, then `npm run dev`. You need Node.js 22.12 or newer.
+2. Run `npm install`, then `npm run dev`. You need Node.js 22.19 or newer.
 3. Make the change. The README says which file holds what.
 4. Run `npm run lint`, `npm test` and `npm run build`.
 5. Open a pull request. Add a screenshot if it changes how something looks.

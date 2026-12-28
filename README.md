@@ -3,17 +3,12 @@
 [![Checks](https://github.com/Phal-Sovandy/phenti/actions/workflows/ci.yml/badge.svg)](https://github.com/Phal-Sovandy/phenti/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-1e7145.svg)](LICENSE)
 
-Cambodia above the clouds: an interactive map of places to visit, made with React and Three.js.
-The name is Khmer for “map”.
+Cambodia above the clouds: an interactive map of 46 temples, islands, forests and towns to visit.
+PhenTi is Khmer for “map”.
 
 **[Open the map](https://phenti.vercel.app)**
 
 ![The whole map: Cambodia between clouds, with temple models and coloured pins](docs/map.jpg)
-
-- 46 temples, islands, forests and towns, with photos, highlights and travel notes
-- Clouds that move, planes and birds that dive through them, and boats on the water
-- Search, filters, and saved places that stay in your browser
-- Works on desktop and phone, with no account, cookies or tracking
 
 | A place | On a phone |
 | --- | --- |
@@ -21,93 +16,139 @@ The name is Khmer for “map”.
 
 This is a hobby project, not an official guide. Check important details and travel advice before you go.
 
-## Start
+## What you can do
 
-You need Node.js 22.12 or newer.
+- **Explore the map.** Drag, zoom and choose a temple model, pin or dot. Small places are dots until you zoom in.
+- **Watch it move.** Clouds drift, planes and birds dive through them, and boats and ships cross the water.
+- **Read about a place.** Each one has photos or a drawing, highlights, the best time to go, how to get there and a
+  Google Maps link. Every place has its own address to share, such as `#angkor-wat`.
+- **Scroll through cards** instead of the map, if you prefer.
+- **Find places** by search, category and province.
+- **Save places.** They stay in your browser. There is no account, and no cookies or tracking.
+- **Suggest** a new place, a correction or an idea with the form on the site.
+
+It works on desktop and phone.
+
+## Run it on your computer
+
+You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.19 or newer.
 
 ```bash
+git clone https://github.com/Phal-Sovandy/phenti.git
+cd phenti
 npm install
-npm run dev      # opens a local server and reloads when you save
-npm test         # checks the data, marker layout and flight rules
-npm run lint
-npm run build    # writes the finished site to dist/
+npm run dev
 ```
 
-## Put your own copy online with Vercel
+Open the address it prints, usually http://localhost:5173. The page updates when you save a file. The place photos come
+from Wikimedia Commons, so they need an internet connection.
 
-1. Fork this repository.
-2. In Vercel, choose Add New > Project and import the fork. `vercel.json` has the settings.
-3. Every push to `main` now publishes the site, and every pull request gets its own preview.
+### The suggestion form
 
-Without GitHub, run `npx vercel --prod` in this folder. The build also works on any other static host.
+The map works without this part. To send suggestions from your local copy, run the backend in a second terminal:
 
-## Common changes
+```bash
+cd worker
+npm install
+npm run dev
+```
 
-| I want to… | Edit |
+No account or key is needed. It runs on http://localhost:8787, and what you send stays on your computer. To see it, run
+this in `worker`:
+
+```bash
+npx wrangler d1 execute phenti --local --command "SELECT * FROM suggestions"
+```
+
+The form only accepts requests from `http://localhost:5173`, so the map has to run on that address.
+
+### Commands
+
+| Command | What it does |
 | --- | --- |
-| Add or change a place | `src/data/places.js` |
-| Change how often things fly, their size or speed | `src/data/flyers.js` |
-| Change how often planes and birds dive through the clouds | `DIVES` in `src/data/flyers.js` |
-| Change how many boats and ships there are, their size or speed | `src/data/boats.js` |
-| Change the welcome window | `src/components/Welcome.jsx`, its photos in `src/data/welcome.js` |
-| Set up the suggestion form | `worker/README.md`, `src/data/suggestions.js` |
-| Add a category | `src/data/categories.js`, its colour in `src/styles/global.css`, its icon in `src/components/CategoryIcon.jsx` |
-| Update the travel advice date | `src/data/travelAdvice.js` |
-| Change colours or fonts | `src/styles/global.css` |
-| Change the colour grading, sunlight, smoke, cloud speed or particles | `src/data/look.js` |
-| Change the clouds | `src/components/map/cloudShape.glsl` (shape, wind), `clouds.frag.glsl` (light, smoke) |
-| Replace a plane or bird | `public/models/*.glb` (opens in Blender) |
+| `npm run dev` | Runs the site and reloads it when you save |
+| `npm test` | Checks the places, filters, marker layout, flights and suggestion backend |
+| `npm run lint` | Looks for mistakes in the code |
+| `npm run build` | Writes the finished site to `dist/` |
+| `npm run preview` | Shows the finished site from `dist/` |
 
-A new place needs its position on the map picture. Start from its longitude and latitude with
-`projectToMap()` in `src/lib/projection.js`, then run `npm test`, which checks every place.
+## How it is made
 
-## How it fits together
+| Part | Made with |
+| --- | --- |
+| Interface | React, Zustand and CSS Modules, built with Vite |
+| Land, clouds, boats, planes and birds | Three.js, through React Three Fiber, and GLSL shaders |
+| Suggestion form | Cloudflare Workers, D1 and Turnstile |
+| Tests | Vitest |
 
 ```
 src/
-  data/         places, categories, flyers, boats, look: content you edit
-  store/        what the visitor chose (Zustand)
+  data/         places, provinces, categories, flyers, boats, look: content you edit
+  store/        what the visitor chose
   lib/          plain JavaScript without React: map position, marker layout, flight and boat rules
   hooks/        gestures, page address, photos, camera
   components/
-    MapStage      stacks the three layers below
-    map/          Three.js canvas: graded land tiles, boats, clouds, sunlight and particles
+    MapStage      the map: stacks the next three layers
+    map/          Three.js canvas: land, boats, clouds, sunlight and particles
     markers/      temple models and pins, as normal buttons
-    flyers/       Three.js canvas above the markers: 3D planes and birds
-    controls/     title, search, filters, zoom buttons, list of places
+    flyers/       Three.js canvas above the markers: planes and birds
+    CardsView     the other view: all places as cards
+    controls/     logo, search, filters, view switch, zoom buttons, row of places
     panel/        details, gallery, about
-worker/         Cloudflare backend for the suggestion form
+    Welcome       the window for new visitors
+    Suggest       the suggestion form
 public/
   map/          the land picture, cut into tiles for three zoom levels, and the cloud images
   models/       planes and birds
   monuments/    pictures of the temple models
+worker/         the backend of the suggestion form
+tests/
 ```
 
 Four things worth knowing:
 
-- **The map position is not React state.** It changes on every frame, so it lives in
-  `lib/mapView.js`. Components subscribe to it and move things directly.
-- **There are two canvases,** because the birds and planes must pass above the markers,
-  which are HTML buttons between the canvases.
-- **Both canvases know the shape of the clouds.** `cloudShape.glsl` and `cloudUniforms.js` are shared,
-  so a bird under the clouds is hidden by exactly the cloud that is drawn below it.
-- **The land is a finished picture,** not a 3D mesh. It was rendered from real elevation data
-  outside this project, so changing the terrain itself means replacing `public/map`.
+- **The map position is not React state.** It changes on every frame, so it lives in `lib/mapView.js`. Components
+  subscribe to it and move things directly.
+- **There are two canvases,** because birds and planes must pass above the markers, which are HTML buttons.
+- **Both canvases know the shape of the clouds.** They share `cloudShape.glsl` and `cloudUniforms.js`, so a bird under
+  the clouds is hidden by exactly the cloud you see.
+- **The land is a finished picture,** not a 3D mesh. It was rendered from real elevation data outside this project, so
+  changing the terrain means replacing `public/map`.
 
-## Bird models
+## Change something
 
-Each bird rests in its gliding pose and has six morph targets (`flap0` to `flap5`) that make one
-wing beat. A replacement model needs the nose along +x, up along +y and wings 1 unit wide.
+| I want to… | Edit |
+| --- | --- |
+| Add or change a place | `src/data/places.js` |
+| Add a category | `src/data/categories.js`, its colour in `src/styles/global.css`, its icon in `src/components/CategoryIcon.jsx` |
+| Change planes and birds | `src/data/flyers.js` (how many, size, speed, dives), `public/models/*.glb` (the models) |
+| Change boats and ships | `src/data/boats.js` |
+| Change light, colour grading, smoke, cloud speed or particles | `src/data/look.js` |
+| Change the shape of the clouds | `src/components/map/cloudShape.glsl`, `clouds.frag.glsl` |
+| Change colours or fonts | `src/styles/global.css` |
+| Change the welcome window | `src/components/Welcome.jsx`, `src/data/welcome.js` |
+| Update the travel advice date | `src/data/travelAdvice.js` |
+
+A new place needs a position on the map picture. `projectToMap()` in `src/lib/projection.js` works it out from longitude
+and latitude. Then run `npm test`, which checks every place.
+
+A new bird model needs its nose along +x, up along +y, wings 1 unit wide, and six morph targets (`flap0` to `flap5`)
+that make one wing beat.
 
 ## Contributing
 
 Corrections, new places and code are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[Code of Conduct](CODE_OF_CONDUCT.md). Report security problems [privately](SECURITY.md).
+[Code of Conduct](CODE_OF_CONDUCT.md). If something is broken,
+[open an issue](https://github.com/Phal-Sovandy/phenti/issues/new/choose). Report security problems
+[privately](SECURITY.md).
 
-## Licence and credits
+## Texts, licence and credits
+
+The texts about the places were written with Claude, an AI, from web searches and public pages, so they can contain
+mistakes.
 
 The code is under the [MIT License](LICENSE). The map data, photos, fonts and logos keep their own terms, listed in
-[CREDITS.md](CREDITS.md). OpenStreetMap requires its credit in the About page, so keep it there. Check the terms of
-Viewfinder Panoramas before using the site commercially.
+[CREDITS.md](CREDITS.md). Keep the credits in the About page: some licences, such as OpenStreetMap’s, require them. Check
+the terms of Viewfinder Panoramas and the river data before any commercial use.
 
 Made by [Phal Sovandy](https://github.com/Phal-Sovandy) with Claude, out of boredom.

@@ -22,7 +22,8 @@
 }
 
 .filter button:not(:has(.icon)) { padding-inline: 12px; }
-.filter button:hover { background: var(--field); }
+.filter button:disabled { opacity: 0.45; cursor: default; }
+.filter button:hover:enabled { background: var(--field); }
 .filter button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
 .filter button[aria-pressed='true']:has(.icon) { background: var(--category); color: #fff; }
 
@@ -48,14 +49,18 @@
 }
 
 /* With less room, as beside an open place: tighter buttons first, then icons and counts only. */
-@container header (max-width: 1102px) {
+@container header (max-width: 1148px) {
   .filter button { gap: 6px; padding-right: 8px; }
+}
+
+@container header (max-width: 1010px) {
+  .filter button { gap: 4px; padding-inline: 5px 6px; }
 }
 
 @container header (max-width: 952px) {
   .filter button[aria-pressed='false']:has(.icon) .name { display: none; }
 }
 
-@container header (max-width: 792px) {
+@container header (max-width: 838px) {
   .filter button:has(.icon) .name { display: none; }
 }

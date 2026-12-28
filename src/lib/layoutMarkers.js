@@ -12,9 +12,9 @@ const DOT_DIRECTIONS = Array.from({ length: 16 }, (_, i) => [Math.cos((i * Math.
 const MINOR_FROM_ZOOM = 1.7; // 1 is the whole country
 const MINOR_FROM_ZOOM_PHONE = 2.4;
 
-/** Minor places are only dots until the map is zoomed in, or the visitor chooses them or their category. */
-export function isDot(place, view, category, selectedId) {
-  return Boolean(place.minor && place.id !== selectedId && category === 'all' && !isZoomedIn(view));
+/** Minor places are only dots until the map is zoomed in, or the visitor chooses them or uses a filter. */
+export function isDot(place, view, filtered, selectedId) {
+  return Boolean(place.minor && place.id !== selectedId && !filtered && !isZoomedIn(view));
 }
 
 const isZoomedIn = (view) => view.scale / view.fitScale >= (view.isPhone ? MINOR_FROM_ZOOM_PHONE : MINOR_FROM_ZOOM);

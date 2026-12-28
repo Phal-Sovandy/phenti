@@ -28,6 +28,11 @@
 .brand p { margin: -4px 0 -4px; font-size: 27px; line-height: 1.5; }
 .brand h1 { font: 400 18px/1.2 Pacifico, 'Figtree Variable', cursive; }
 
+/* Above the cards: a plain strip that the cards scroll under, and a dark logo because the page is light. */
+.header[data-view='cards'] { padding-bottom: 12px; background: var(--surface); }
+.header[data-view='cards'] .brand { color: var(--ink); filter: none; }
+.header[data-view='cards'] .brand img { filter: brightness(0) opacity(0.85); }
+
 /* Search and filter are one bar, on the same row as the logo. They shrink to fit (see their CSS). */
 .tools {
   display: flex;

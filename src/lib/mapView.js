@@ -76,6 +76,15 @@ export class MapView {
     this.flyTo(this.#wholeCountry());
   }
 
+  /** Shows a group of points, such as the places of one province, with some land around them. */
+  showArea(points) {
+    this.#focus = null;
+    const [xs, ys] = [0, 1].map((axis) => points.map((point) => point[axis]));
+    const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const scale = clamp(this.#scaleToFit(right - left, bottom - top) * 0.7, this.fitScale * 1.5, this.fitScale * 4);
+    this.flyTo({ ...this.#centred((left + right) / 2, (top + bottom) / 2, scale), scale });
+  }
+
   focusOn(point) {
     this.#focus = point;
     this.flyTo(this.#closeUp(point));
@@ -144,18 +153,20 @@ export class MapView {
     return { x: x - (m.left - m.right) / 2 / scale, y: y - (m.top - m.bottom) / 2 / scale };
   }
 
+  /** The largest scale at which an area of this size fits the uncovered space. */
+  #scaleToFit(width, height) {
+    const m = this.#margins();
+    return Math.min((this.width - m.left - m.right) / width, (this.height - m.top - m.bottom) / height);
+  }
+
   #closeUp([x, y]) {
     const scale = clamp(this.scale, this.fitScale * 2.6, this.fitScale * 7);
     return { ...this.#centred(x, y, scale), scale };
   }
 
   #wholeCountry() {
-    const m = this.#margins();
     const { left, top, right, bottom } = COUNTRY_BOUNDS;
-    const scale = Math.min(
-      (this.width - m.left - m.right) / (right - left),
-      (this.height - m.top - m.bottom) / (bottom - top),
-    );
+    const scale = this.#scaleToFit(right - left, bottom - top);
     return { ...this.#centred((left + right) / 2, (top + bottom) / 2, scale), scale };
   }
 }

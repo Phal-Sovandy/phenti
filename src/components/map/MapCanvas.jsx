@@ -18,10 +18,11 @@ function CameraRig() {
   return null;
 }
 
-export default function MapCanvas() {
+export default function MapCanvas({ paused }) {
   return (
     <Canvas
       orthographic
+      frameloop={paused ? 'never' : 'always'}
       flat
       dpr={[1, 2]}
       gl={{ antialias: false }}

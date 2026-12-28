@@ -8,3 +8,5 @@ two.
 
 PhenTi has no accounts or cookies. It keeps saved places in the visitor's browser and loads photos from Wikimedia
 Commons. The only backend is `worker/`, which stores suggestions; its README lists what protects it.
+The headers in `vercel.json` allow scripts, photos and connections only from the services that the site uses, and stop
+other sites from showing it in a frame. A new outside service has to be added there.

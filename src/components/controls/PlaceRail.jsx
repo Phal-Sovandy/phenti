@@ -10,12 +10,12 @@ import styles from './PlaceRail.module.css';
 
 /** The row of photo cards at the bottom: another way to reach every place. */
 export default function PlaceRail() {
-  const { category, selectedId, savedIds, selectPlace } = useMapStore();
+  const { category, province, selectedId, savedIds, selectPlace } = useMapStore();
   const panelOpen = useMapStore(selectPanelOpen);
-  const places = filterPlaces(category, savedIds);
+  const places = filterPlaces(category, savedIds, province);
 
   const rail = useRef(null);
-  const photos = useCardPhotos();
+  const photos = useCardPhotos(330);
 
   // Bring the open place into view, however it was opened.
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function PlaceRail() {
     if (!button) return;
     const left = button.offsetLeft - (rail.current.clientWidth - button.offsetWidth) / 2;
     rail.current.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }, [selectedId, category]);
+  }, [selectedId, category, province]);
 
   const scrollSideways = (event) => {
     if (!event.deltaX) event.currentTarget.scrollLeft += event.deltaY;

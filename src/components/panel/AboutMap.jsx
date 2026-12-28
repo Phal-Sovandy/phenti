@@ -1,4 +1,5 @@
 import { TRAVEL_ADVICE_NOTE } from '../../data/travelAdvice.js';
+import { GITHUB } from '../../data/welcome.js';
 import { useMapStore } from '../../store/useMapStore.js';
 import styles from './Panel.module.css';
 
@@ -42,6 +43,12 @@ export default function AboutMap() {
       <p>
         Land borders with Thailand have been closed and many governments advise against going within 50 km of that
         border. {TRAVEL_ADVICE_NOTE} In remote areas stay on used paths because of landmines.
+      </p>
+
+      <h3>Code and technical problems</h3>
+      <p>
+        PhenTi is open source: <Link href={GITHUB.code}>see the code on GitHub</Link>. If something on the site is
+        broken, <Link href={GITHUB.bug}>report it there</Link>. You need a free GitHub account, and reports are public.
       </p>
 
       <h3>Sources</h3>

@@ -37,7 +37,7 @@ The token is a password for the bot: keep it out of files and chats. To stop the
 `npx wrangler secret delete TELEGRAM_BOT_TOKEN`. Suggestions are always stored, even when Telegram is down.
 
 If your database is from before the New place fields, add them once:
-`npx wrangler d1 execute phenti --remote --command "ALTER TABLE suggestions ADD COLUMN new_place TEXT; ALTER TABLE suggestions ADD COLUMN location TEXT"`
+`npx wrangler d1 execute phenti --remote --command "ALTER TABLE suggestions ADD COLUMN new_place TEXT; ALTER TABLE suggestions ADD COLUMN province TEXT; ALTER TABLE suggestions ADD COLUMN location TEXT"`
 
 ## Read and delete suggestions
 
@@ -50,5 +50,9 @@ npx wrangler d1 execute phenti --remote --command "DELETE FROM suggestions WHERE
 
 - Only the sites in `ALLOWED_ORIGINS` are answered
 - Turnstile checks that the sender is human
-- 3 suggestions a minute from one address, and 300 a day in total
+- 3 suggestions a minute from one address (or one IPv6 network), and 300 a day in total
+- What visitors write is checked, cleaned of control characters, and given to SQL only as bound values
+- Requests over 16 kB are refused before they are read to the end
+- Cloudflare filters large attacks. If one still uses up the free daily requests, the form stops until the next day
+  and the map keeps working
 - Visitors' addresses are used for these checks and never stored

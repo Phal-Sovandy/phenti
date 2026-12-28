@@ -9,10 +9,11 @@ const SAVED = ['saved', { label: 'Saved', color: 'var(--saved)' }];
 
 export default function CategoryFilter() {
   const category = useMapStore((state) => state.category);
+  const province = useMapStore((state) => state.province);
   const setCategory = useMapStore((state) => state.setCategory);
   const savedIds = useMapStore((state) => state.savedIds);
   const options = [ALL, ...(savedIds.length ? [SAVED] : []), ...Object.entries(CATEGORIES)];
-  const countPlaces = (key) => filterPlaces(key, savedIds).length;
+  const countPlaces = (key) => filterPlaces(key, savedIds, province).length;
 
   return (
     <div className={styles.filter} role="group" aria-label="Filter places">
@@ -25,6 +26,7 @@ export default function CategoryFilter() {
           title={label}
           aria-label={`${label}, ${countPlaces(key)} places`}
           aria-pressed={key === category}
+          disabled={!countPlaces(key)}
           onClick={() => setCategory(key)}
         >
           {color && (

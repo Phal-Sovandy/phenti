@@ -64,6 +64,8 @@
 .claude { display: grid; place-items: center; background: #faf9f5; }
 .makers svg { flex: 0 1 110px; margin-top: 30px; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 5 6.5; }
 
+.github { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 10px; font-size: 15px; }
+
 /* ---- buttons ---- */
 .end { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px 18px; }
 .end button { min-width: 92px; height: 46px; padding: 0 18px; border-radius: var(--radius); font-weight: 600; }

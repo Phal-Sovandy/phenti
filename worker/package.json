@@ -4,11 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "wrangler d1 execute phenti --local --file schema.sql && wrangler dev --port 8787 --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA",
+    "dev": "wrangler d1 execute phenti --local --file schema.sql && wrangler dev --port 8787 --var ALLOWED_ORIGINS:http://localhost:5173 --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA",
     "setup": "wrangler d1 execute phenti --remote --file schema.sql",
     "deploy": "wrangler deploy",
     "telegram": "node setup-telegram.mjs",
-    "read": "wrangler d1 execute phenti --remote --command \"SELECT id, created_at, kind, place_id, new_place, location, name, message FROM suggestions ORDER BY id DESC LIMIT 50\""
+    "read": "wrangler d1 execute phenti --remote --command \"SELECT id, created_at, kind, place_id, new_place, province, location, name, message FROM suggestions ORDER BY id DESC LIMIT 50\""
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

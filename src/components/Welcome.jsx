@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PLACES } from '../data/places.js';
 import { SUGGESTIONS_ON } from '../data/suggestions.js';
-import { AUTHOR, WELCOME_PHOTOS } from '../data/welcome.js';
+import { AUTHOR, GITHUB, WELCOME_PHOTOS } from '../data/welcome.js';
 import { fetchCommonsPhotos } from '../lib/commons.js';
 import { assetUrl } from '../lib/utils.js';
 import { useMapStore } from '../store/useMapStore.js';
@@ -31,6 +31,7 @@ function Explore() {
       <ul>
         <li>Drag to move, and scroll or pinch to zoom.</li>
         <li>Choose a temple, pin or dot to read about the place.</li>
+        <li>Switch to Cards to scroll through all the places.</li>
         <li>Tap the bookmark to save the places you like.</li>
       </ul>
     </>
@@ -80,6 +81,14 @@ function MadeBy() {
         </a>
       </div>
       <p>Out of boredom.</p>
+      <p className={styles.github}>
+        <a href={GITHUB.code} target="_blank" rel="noopener noreferrer">
+          Code on GitHub
+        </a>
+        <a href={GITHUB.bug} target="_blank" rel="noopener noreferrer">
+          Report a technical problem
+        </a>
+      </p>
     </div>
   );
 }

@@ -10,3 +10,6 @@ export const AUTHOR = {
   handle: '@Phal-Sovandy',
   url: 'https://github.com/Phal-Sovandy',
 };
+
+const REPO = 'https://github.com/Phal-Sovandy/phenti';
+export const GITHUB = { code: REPO, bug: `${REPO}/issues/new?template=bug.yml` };

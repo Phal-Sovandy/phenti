@@ -4,8 +4,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "vars": {
-    // The sites that may send suggestions, separated by spaces.
-    "ALLOWED_ORIGINS": "https://phenti.vercel.app http://localhost:5173"
+    // The sites that may send suggestions, separated by spaces. "npm run dev" uses localhost instead.
+    "ALLOWED_ORIGINS": "https://phenti.vercel.app"
   },
   "d1_databases": [
     // "npx wrangler d1 create phenti" prints the real id. It is not a secret.

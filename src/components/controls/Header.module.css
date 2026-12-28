@@ -1,0 +1,52 @@
+.header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  container: header / inline-size;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 16px 18px 0;
+  pointer-events: none;
+}
+
+.header[data-panel-open] { right: var(--panel-width); }
+.header > * { pointer-events: auto; }
+
+.brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  /* White on white clouds: this thin shadow is what makes the logo readable. */
+  filter: drop-shadow(0 1px 1px rgb(22 39 31 / 0.8)) drop-shadow(0 1px 5px rgb(22 39 31 / 0.5));
+  pointer-events: none;
+}
+
+.brand img { width: auto; height: 50px; }
+.brand p { margin: -4px 0 -4px; font-size: 27px; line-height: 1.5; }
+.brand h1 { font: 400 18px/1.2 Pacifico, 'Figtree Variable', cursive; }
+
+/* Search and filter are one bar, on the same row as the logo. They shrink to fit (see their CSS). */
+.tools {
+  display: flex;
+  min-width: 0;
+  margin-left: auto;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+}
+
+/* A smaller logo on phones and beside an open place, to leave room for the bar. */
+@container header (max-width: 560px) {
+  .brand { gap: 7px; height: 48px; }
+  .brand img { height: 32px; }
+  .brand p { margin: -3px 0; font-size: 20px; }
+  .brand h1 { font-size: 14px; }
+}
+
+@media (max-width: 760px) {
+  .header { gap: 12px; padding: 12px 14px 0; }
+  .header[data-panel-open] { display: none; }
+}

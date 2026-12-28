@@ -1,0 +1,8 @@
+name: Idea
+description: Suggest something for the map
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea, description: 'What would it help you do?' }
+    validations: { required: true }

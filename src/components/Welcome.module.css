@@ -1,0 +1,95 @@
+.welcome {
+  width: min(860px, calc(100vw - 28px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-large);
+}
+
+.welcome[open] { animation: arrive 0.35s ease-out; }
+.welcome::backdrop { background: rgb(12 28 21 / 0.5); }
+
+@keyframes arrive {
+  from { opacity: 0; translate: 0 14px; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+/* Every step has the same size, so the buttons stay in place. */
+.page { display: flex; height: min(450px, calc(100dvh - 28px)); }
+
+/* ---- photo ---- */
+.photo { position: relative; flex: 0 0 46%; overflow: hidden; background: #1e7145; color: #fff; }
+.picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: fade 0.5s; }
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(8 20 14 / 0.4), transparent 32% 68%, rgb(8 20 14 / 0.75));
+}
+.logo { position: absolute; z-index: 1; top: 18px; left: 20px; height: 56px; filter: drop-shadow(0 1px 3px rgb(8 20 14 / 0.6)); }
+.photo p { position: absolute; z-index: 1; inset: auto 20px 14px; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.photo a { display: block; overflow: hidden; color: inherit; font-size: 12px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- text ---- */
+.side { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.text { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 24px 30px 12px; overflow-y: auto; animation: fade 0.3s; }
+/* Centred, but still scrolls from the top when it does not fit. */
+.text::before,
+.text::after { content: ''; flex: 1; }
+.khmer { font-size: 38px; line-height: 1.6; color: var(--accent); }
+.text h2 { margin-bottom: 10px; font-size: 31px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.text h3 { margin: 10px 0 2px; font-size: 17px; font-weight: 700; }
+.text ul { margin: 0; padding-left: 20px; }
+.text li { margin: 8px 0; }
+
+/* ---- who made it ---- */
+.madeBy { text-align: center; }
+.madeBy > p { color: var(--ink-soft); }
+.makers { display: flex; align-items: flex-start; justify-content: center; gap: 22px; margin: 18px 0 20px; }
+.makers a { display: flex; flex-direction: column; align-items: center; width: 150px; color: inherit; line-height: 1.35; text-decoration: none; }
+.makers a > img,
+.claude { width: 104px; height: 104px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 50%; transition: scale 0.2s; }
+.makers a:hover > :first-child { scale: 1.05; }
+.makers strong { font-size: 18px; }
+.makers a > span:last-child { font-size: 14px; color: var(--ink-soft); }
+.claude { display: grid; place-items: center; background: #faf9f5; }
+.makers svg { flex: 0 1 110px; margin-top: 30px; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 5 6.5; }
+
+/* ---- buttons ---- */
+.end { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px 18px; }
+.end button { min-width: 92px; height: 46px; padding: 0 18px; border-radius: var(--radius); font-weight: 600; }
+.quiet { background: var(--field); }
+.quiet:hover { background: var(--line); }
+.next { background: #b3202c; color: #fff; }
+.next:hover { background: #941a25; }
+.progress { flex: none; display: flex; gap: 7px; }
+.progress i { width: 8px; height: 8px; border-radius: 4px; background: var(--line); transition: width 0.2s; }
+.progress i[data-current] { width: 22px; background: var(--accent); }
+
+@media (max-width: 760px) {
+  .page { flex-direction: column; height: min(630px, calc(100dvh - 28px)); }
+  .logo { top: 12px; left: 16px; height: 44px; }
+  .photo p { inset: auto 16px 10px; }
+  .text { padding: 16px 22px 8px; }
+  .text h2 { font-size: 27px; }
+  .khmer { font-size: 32px; }
+  .end { padding: 10px 20px 16px; }
+  .end button { min-width: 84px; padding: 0 12px; }
+  .photo { flex-basis: 30%; }
+  .makers { gap: 6px; }
+  .makers a { width: 106px; white-space: nowrap; }
+  .makers strong { font-size: 16px; }
+  .makers a > span:last-child { font-size: 13px; }
+  .makers a > img,
+  .claude { width: 88px; height: 88px; }
+  .makers svg { margin-top: 26px; }
+}

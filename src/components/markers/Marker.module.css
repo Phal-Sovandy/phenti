@@ -1,0 +1,148 @@
+.pin,
+.model {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  pointer-events: auto;
+  will-change: transform;
+  z-index: 1;
+}
+
+.pin {
+  animation: appear 0.35s ease-out;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+.pin:hover,
+.model:hover,
+.pin[data-selected],
+.model[data-selected] {
+  z-index: 5;
+}
+
+/* ---- pins: the tip marks the place ---- */
+.pin {
+  width: 44px;
+  height: 52px;
+  margin: -50px 0 0 -22px;
+  filter: drop-shadow(0 3px 3px rgb(10 30 20 / 0.4));
+}
+
+.pinShape {
+  display: block;
+  width: 44px;
+  height: 52px;
+  color: #fff;
+  transform-origin: 50% 96%;
+  transition: transform 0.2s;
+}
+
+.pinShape > path {
+  fill: var(--pin);
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.pin:is(:hover, :focus-visible) .pinShape { transform: scale(1.14); }
+.pin[data-selected] .pinShape { transform: scale(1.35); }
+
+/* ---- dots: small places before zooming in. MarkerLayer sets data-idle on the layer ---- */
+.pin[data-dot] {
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%; /* neighbouring dots must not cover each other */
+  transition: opacity 0.5s;
+}
+
+.pin[data-dot]::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: var(--pin);
+  transition: scale 0.2s;
+}
+
+.pin[data-dot] .pinShape { display: none; }
+.pin[data-dot]:is(:hover, :focus-visible) { z-index: 5; }
+.pin[data-dot]:is(:hover, :focus-visible)::before { scale: 1.5; }
+
+[data-idle] > .pin[data-dot]:not(:hover, :focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- temple models: --model-size comes from MarkerLayer ---- */
+.model {
+  width: calc(var(--model-size) * 0.72);
+  height: calc(var(--model-size) * 0.54);
+  margin: calc(var(--model-size) * -0.27) 0 0 calc(var(--model-size) * -0.36);
+}
+
+.model img {
+  position: absolute;
+  left: calc(var(--model-size) * -0.14);
+  top: calc(var(--model-size) * -0.28);
+  width: var(--model-size);
+  height: var(--model-size);
+  max-width: none;
+  pointer-events: none;
+  transform-origin: 50% 60%;
+  transition: transform 0.2s;
+}
+
+.model:is(:hover, :focus-visible) img { transform: scale(1.1); }
+.model[data-selected] img { transform: scale(1.22); }
+
+/* ---- names: layoutMarkers.js chooses the side ---- */
+.label {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #14261c;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 0 8px #fff;
+}
+
+.pin .label { top: 9px; }
+.model .label { top: calc(50% - 9px); }
+
+[data-label-side='right'] > .label { left: calc(100% + 2px); }
+[data-label-side='left'] > .label { right: calc(100% + 2px); }
+.pin[data-label-side='below'] > .label { top: 51px; left: 50%; transform: translateX(-50%); }
+.pin[data-label-side='above'] > .label { bottom: 49px; top: auto; left: 50%; transform: translateX(-50%); }
+.pin[data-selected][data-label-side='above'] > .label { bottom: 68px; }
+.model[data-label-side='below'] > .label { top: calc(100% + 1px); left: 50%; transform: translateX(-50%); }
+.pin[data-selected][data-label-side='right'] > .label { left: 50px; }
+.pin[data-selected][data-label-side='left'] > .label { right: 50px; }
+
+[data-label-side='hidden'] > .label { visibility: hidden; }
+.pin[data-label-side='hidden']:is(:hover, :focus-visible, [data-selected]) > .label { visibility: visible; left: 50px; }
+.pin[data-dot][data-label-side='hidden'] > .label { top: 3px; left: 26px; }
+.model[data-label-side='hidden']:is(:hover, :focus-visible, [data-selected]) > .label {
+  visibility: visible;
+  top: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 760px) {
+  .pinShape { scale: 0.8; }
+  .label { font-size: 13px; }
+
+  .pin[data-label-side='above'] > .label { bottom: 41px; }
+  .pin[data-compact][data-label-side='above'] > .label { bottom: 29px; top: auto; }
+
+  .pin[data-compact] { width: 28px; height: 33px; margin: -32px 0 0 -14px; }
+  .pin[data-compact] .pinShape { width: 28px; height: 33px; scale: 0.9; }
+  .pin[data-compact] .label { top: 5px; }
+  .pin[data-compact][data-label-side='below'] > .label { top: 32px; }
+}

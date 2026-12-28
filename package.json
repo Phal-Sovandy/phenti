@@ -1,0 +1,45 @@
+{
+  "name": "phenti",
+  "private": true,
+  "version": "1.0.0",
+  "description": "An interactive 3D map of places to visit in Cambodia",
+  "author": "Phal Sovandy",
+  "license": "MIT",
+  "homepage": "https://phal-sovandy.github.io/phenti/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Phal-Sovandy/phenti.git"
+  },
+  "bugs": "https://github.com/Phal-Sovandy/phenti/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource/kantumruy-pro": "^6.0.0",
+    "@fontsource/pacifico": "^6.0.1",
+    "@fontsource/taprom": "^6.0.0",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

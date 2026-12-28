@@ -1,0 +1,28 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage[data-dragging] {
+  cursor: grabbing;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Above the markers, but clicks go through to them. */
+.sky {
+  z-index: 6;
+  pointer-events: none;
+}
+
+.sky * {
+  pointer-events: none !important;
+}

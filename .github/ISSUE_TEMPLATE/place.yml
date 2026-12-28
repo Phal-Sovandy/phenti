@@ -1,0 +1,16 @@
+name: Place or correction
+description: Suggest a new place, or fix a fact, name or position
+labels: [place]
+body:
+  - type: input
+    id: place
+    attributes: { label: Place, description: 'English name, and Khmer name if you know it' }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: What to add or change }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Source, description: 'A link, or how you know' }
+    validations: { required: true }

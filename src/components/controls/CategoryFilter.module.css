@@ -1,0 +1,61 @@
+.filter {
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-left: 1px solid var(--line);
+}
+
+.filter button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  height: 38px;
+  padding: 0 12px 0 8px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.filter button:not(:has(.icon)) { padding-inline: 12px; }
+.filter button:hover { background: var(--field); }
+.filter button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
+.filter button[aria-pressed='true']:has(.icon) { background: var(--category); color: #fff; }
+
+/* The same colours as the pins and dots, so the filter also explains them. */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--category);
+  color: #fff;
+}
+
+/* Bookmarks need no name: the icon says it, and the bar stays short. */
+.filter [data-filter='saved'] .name { display: none; }
+
+/* How many places the button shows. */
+.count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+/* With less room, as beside an open place: tighter buttons first, then icons and counts only. */
+@container header (max-width: 1102px) {
+  .filter button { gap: 6px; padding-right: 8px; }
+}
+
+@container header (max-width: 952px) {
+  .filter button[aria-pressed='false']:has(.icon) .name { display: none; }
+}
+
+@container header (max-width: 792px) {
+  .filter button:has(.icon) .name { display: none; }
+}

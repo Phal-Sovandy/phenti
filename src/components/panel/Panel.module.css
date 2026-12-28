@@ -1,0 +1,95 @@
+.text { padding: 18px 22px 26px; }
+.about { padding-top: 64px; }
+.about h2 { margin-bottom: 12px; }
+.about .linkButton { margin: 6px 0; padding: 4px 0; color: var(--accent); text-decoration: underline; }
+.about p + p { margin-top: 10px; }
+.text h2,
+.title h2 { font-size: 33px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.text h3 { margin: 26px 0 8px; font-size: 19px; font-weight: 700; line-height: 1.2; }
+.text ul { margin: 0; padding-left: 20px; }
+.text li { margin: 5px 0; }
+
+/* The name lies on the photo, above the caption. */
+.title {
+  position: absolute;
+  inset: auto 22px 62px;
+  color: #fff;
+  text-shadow: 0 1px 10px rgb(8 20 14 / 0.7);
+  pointer-events: none;
+}
+
+.khmerName { margin-bottom: -2px; font-size: 32px; line-height: 1.6; }
+.where { color: var(--ink-soft); }
+
+.text .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; padding: 0; list-style: none; }
+.tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 8px;
+  background: var(--field);
+  font-size: 14px;
+  font-weight: 500;
+}
+.tags .category { padding-left: 9px; background: var(--category); color: #fff; }
+
+.text .highlights { padding: 0; list-style: none; }
+.highlights li { position: relative; padding-left: 20px; }
+.highlights li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--category);
+}
+
+.warning { margin: 0 0 16px; padding: 12px 15px; border-radius: var(--radius); background: var(--warning); font-size: 15px; }
+.warning strong { display: block; }
+
+.facts { margin: 0; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--ink-soft); }
+.facts dd { margin: 0; }
+
+.text .photoLinks { padding: 0; list-style: none; }
+.photoLinks a { display: block; padding: 6px 0; }
+
+/* Always in reach at the bottom of the panel. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.actions :is(a, button) {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.actions button { flex: 1; flex-direction: column; align-items: flex-start; justify-content: center; line-height: 1.25; }
+.actions small { font-size: 12px; font-weight: 400; color: var(--ink-soft); }
+.actions span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions button:hover { background: var(--line); }
+.actions .save { flex: none; align-items: center; width: 50px; padding: 0; }
+.save path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.actions .save[aria-pressed='true'] { background: var(--saved); color: #fff; }
+.save[aria-pressed='true'] path { fill: currentColor; }
+.actions .primary { background: #b3202c; color: #fff; }
+.actions .primary:hover { background: #941a25; }

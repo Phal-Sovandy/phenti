@@ -1,0 +1,20 @@
+.controls {
+  position: fixed;
+  z-index: 9;
+  right: 18px;
+  bottom: 96px;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+  transition: right 0.35s;
+}
+
+.controls > * + * { border-top: 1px solid var(--line); }
+.controls[data-panel-open] { right: calc(var(--panel-width) + 18px); }
+
+@media (max-width: 760px) {
+  .controls { right: 14px; bottom: 94px; }
+  .controls[data-panel-open] { display: none; }
+}

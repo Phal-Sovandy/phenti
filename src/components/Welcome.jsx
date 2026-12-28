@@ -46,7 +46,7 @@ function GoodToKnow() {
         No account, ads, cookies or tracking. Saved places stay in this browser. Photos come from Wikimedia Commons, so
         its servers see your visit, as this site’s host does. Outside links follow their own policies.
         {SUGGESTIONS_ON &&
-          ' If you send a suggestion, Cloudflare checks that you are human and stores what you wrote for the maker.'}
+          ' If you send a suggestion, Cloudflare checks that you are human and stores what you wrote, and the maker gets a copy in Telegram.'}
       </p>
       <h3>Before you travel</h3>
       <p>

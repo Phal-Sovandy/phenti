@@ -1,10 +1,10 @@
 .suggest {
-  width: min(460px, calc(100vw - 28px));
+  width: min(860px, calc(100vw - 28px));
   max-width: none;
   max-height: calc(100dvh - 28px);
   margin: auto;
   padding: 0;
-  overflow-y: auto;
+  overflow: hidden;
   border: 0;
   border-radius: var(--radius-large);
   background: var(--surface);
@@ -13,7 +13,7 @@
 }
 
 .suggest[open] { animation: arrive 0.3s ease-out; }
-.suggest::backdrop { background: rgb(12 28 21 / 0.5); }
+.suggest::backdrop { background: rgb(245 245 245 / 0.6); backdrop-filter: blur(3px); }
 
 @keyframes arrive {
   from { opacity: 0; translate: 0 14px; }
@@ -21,12 +21,15 @@
 
 .close { position: absolute; z-index: 1; top: 12px; right: 12px; border-radius: var(--radius); }
 
-.form { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 20px; }
+/* The size stays the same for the form and the thanks. Only the form scrolls, on low screens. */
+.page { display: flex; height: min(650px, calc(100dvh - 28px)); }
+
+.form { flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 22px 28px 18px; overflow-y: auto; }
+.form > * { flex: none; }
 .form h2 { padding-right: 44px; font-size: 27px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
 .about { margin-top: -10px; color: var(--ink-soft); }
 
 .kinds { display: flex; gap: 6px; margin: 0; padding: 0; border: 0; }
-.kinds legend { margin-bottom: 5px; padding: 0; font-weight: 600; }
 .kinds label {
   flex: 1;
   display: grid;
@@ -44,6 +47,8 @@
 .kinds label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .kinds input { position: absolute; opacity: 0; pointer-events: none; }
 
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
 .field { display: grid; gap: 5px; font-weight: 600; }
 .field small { font-weight: 400; color: var(--ink-soft); }
 .field :is(input, textarea) {
@@ -51,12 +56,13 @@
   padding: 10px 13px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--field);
+  background: #fff;
   color: inherit;
   font: inherit;
   font-weight: 400;
 }
-.field textarea { min-height: 96px; resize: vertical; }
+.form .message { flex: 1 0 auto; grid-template-rows: auto 1fr; }
+.field textarea { min-height: 84px; resize: none; }
 .field ::placeholder { color: var(--ink-soft); opacity: 1; }
 
 .check { min-height: 65px; }
@@ -67,7 +73,14 @@
 .send:disabled { opacity: 0.5; cursor: default; }
 .note { font-size: 13px; line-height: 1.4; text-align: center; color: var(--ink-soft); }
 
-.thanks { gap: 6px; padding-top: 34px; text-align: center; }
+.thanks { gap: 6px; justify-content: center; text-align: center; }
 .thanks h2 { padding: 0; }
 .thanks :global(.khmer-title) { font-size: 36px; line-height: 1.6; color: var(--accent); }
 .thanks .send { margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .page { flex-direction: column; height: min(790px, calc(100dvh - 28px)); }
+  .form { padding: 16px 20px; }
+  .form h2 { padding: 0; font-size: 24px; }
+  .pair { grid-template-columns: 1fr; gap: 14px; }
+}

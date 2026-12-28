@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { findPlace } from '../data/places.js';
-import { SUGGESTIONS, SUGGESTION_KINDS } from '../data/suggestions.js';
+import { MAIN_KINDS, SUGGESTIONS, SUGGESTION_KINDS } from '../data/suggestions.js';
+import { readMapsLocation } from '../lib/mapsLocation.js';
 import { loadTurnstile, sendSuggestion } from '../lib/suggestions.js';
 import { useMapStore } from '../store/useMapStore.js';
 import IconButton from './IconButton.jsx';
+import SuggestArt from './SuggestArt.jsx';
 import styles from './Suggest.module.css';
 
 const LOAD_FAILED = 'The check that you are human did not load. An ad blocker may have stopped it.';
+
+/** The browser shows this text when the visitor presses Send with a location that does not work. */
+const checkLocation = ({ target }) =>
+  target.setCustomValidity(
+    !target.value || readMapsLocation(target.value)
+      ? ''
+      : 'Paste a Google Maps link, or coordinates such as 11.5564, 104.9282.',
+  );
 
 /** Shows the Turnstile check. onToken gets the proof, or null when it runs out. */
 function HumanCheck({ onToken, onFail }) {
@@ -19,7 +29,8 @@ function HumanCheck({ onToken, onFail }) {
         if (!current) return;
         widget = turnstile.render(box.current, {
           sitekey: SUGGESTIONS.siteKey,
-          size: 'flexible',
+          theme: 'light',
+          size: window.matchMedia('(max-width: 369px)').matches ? 'compact' : 'flexible', // flexible needs 300 px
           callback: onToken,
           'expired-callback': () => onToken(null),
           'error-callback': () => onFail(LOAD_FAILED),
@@ -34,8 +45,7 @@ function HumanCheck({ onToken, onFail }) {
   return <div ref={box} className={styles.check} />;
 }
 
-function Form({ place, onSent }) {
-  const [kind, setKind] = useState(place ? 'correction' : 'place');
+function Form({ place, kind, onKind, onSent }) {
   const [token, setToken] = useState(null);
   const [attempt, setAttempt] = useState(0);
   const [sending, setSending] = useState(false);
@@ -47,7 +57,7 @@ function Form({ place, onSent }) {
     setSending(true);
     setError(null);
     try {
-      await sendSuggestion({ kind, placeId: place?.id, name: fields.get('name'), message: fields.get('message'), token });
+      await sendSuggestion({ ...Object.fromEntries(fields), kind, placeId: place?.id, token });
       onSent();
     } catch (problem) {
       setError(problem.message);
@@ -58,28 +68,49 @@ function Form({ place, onSent }) {
     }
   };
 
+  const { field, hint } = SUGGESTION_KINDS[kind];
   return (
     <form className={styles.form} onSubmit={send}>
-      <h2 id="suggest-title">Make a suggestion</h2>
+      <h2 id="suggest-title">{place ? 'Suggest a correction' : 'Make a suggestion'}</h2>
       {place && <p className={styles.about}>About {place.name}</p>}
-      <fieldset className={styles.kinds}>
-        <legend>What is it?</legend>
-        {SUGGESTION_KINDS.map((option) => (
-          <label key={option.kind}>
-            <input type="radio" name="kind" checked={option.kind === kind} onChange={() => setKind(option.kind)} />
-            {option.label}
+      {!place && (
+        <fieldset className={styles.kinds} aria-label="What is it?">
+          {MAIN_KINDS.map((option) => (
+            <label key={option}>
+              <input type="radio" name="kind" checked={option === kind} onChange={() => onKind(option)} />
+              {SUGGESTION_KINDS[option].label}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {kind === 'place' && (
+        <div className={styles.pair}>
+          <label className={styles.field}>
+            Name of the place
+            <input name="newPlace" required maxLength={80} autoComplete="off" />
           </label>
-        ))}
-      </fieldset>
-      <label className={styles.field}>
-        Your message
+          <label className={styles.field}>
+            Google Maps location
+            <input
+              name="location"
+              required
+              maxLength={1000}
+              autoComplete="off"
+              placeholder="Paste the link"
+              onChange={checkLocation}
+            />
+          </label>
+        </div>
+      )}
+      <label className={`${styles.field} ${styles.message}`}>
+        {field}
         <textarea
           name="message"
           required
           minLength={5}
           maxLength={1000}
-          rows={5}
-          placeholder={SUGGESTION_KINDS.find((option) => option.kind === kind).hint}
+          rows={3}
+          placeholder={hint}
         />
       </label>
       <label className={styles.field}>
@@ -119,11 +150,26 @@ function Thanks({ onClose }) {
   );
 }
 
+/** The picture beside the form follows what the visitor chooses. */
+function Content({ place, onClose }) {
+  const [kind, setKind] = useState(place ? 'correction' : 'place');
+  const [sent, setSent] = useState(false);
+  return (
+    <div className={styles.page}>
+      <SuggestArt sign={sent ? 'sent' : kind} place={place} />
+      {sent ? (
+        <Thanks onClose={onClose} />
+      ) : (
+        <Form place={place} kind={kind} onKind={setKind} onSent={() => setSent(true)} />
+      )}
+    </div>
+  );
+}
+
 /** The suggestion form. suggestFor is null while closed, "map" for the whole map, or the id of a place. */
 export default function Suggest() {
   const suggestFor = useMapStore((state) => state.suggestFor);
   const closeSuggest = useMapStore((state) => state.closeSuggest);
-  const [sent, setSent] = useState(false);
   const dialog = useRef(null);
   const open = suggestFor !== null;
 
@@ -132,21 +178,16 @@ export default function Suggest() {
     else dialog.current.close();
   }, [open]);
 
-  const close = () => {
-    setSent(false);
-    closeSuggest();
-  };
-
   return (
     <dialog
       ref={dialog}
       className={styles.suggest}
       aria-labelledby="suggest-title"
-      onClose={close}
+      onClose={closeSuggest}
       onKeyDown={(event) => event.key === 'Escape' && event.stopPropagation()} // keep an open place open
     >
-      <IconButton icon="close" label="Close" className={styles.close} onClick={close} />
-      {open && (sent ? <Thanks onClose={close} /> : <Form place={findPlace(suggestFor)} onSent={() => setSent(true)} />)}
+      <IconButton icon="close" label="Close" className={styles.close} onClick={closeSuggest} />
+      {open && <Content place={findPlace(suggestFor)} onClose={closeSuggest} />}
     </dialog>
   );
 }

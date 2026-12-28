@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Suggestions for a new place have a name, a Google Maps location and a description
+- The suggestion window shows the map, and a place page asks only for corrections
+- The site is always light, with white-smoke panels
+- Each place has a report button and says that its text was written with AI
+- Photos of modern monuments and buildings are replaced with drawings
+- The maker gets a Telegram message for each new suggestion
+
 ## 1.0.0 (2026-12-28)
 
 First public version.

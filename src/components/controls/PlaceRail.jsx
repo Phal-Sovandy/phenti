@@ -5,6 +5,7 @@ import { filterPlaces } from '../../lib/filterPlaces.js';
 import { prefersReducedMotion } from '../../lib/utils.js';
 import { selectPanelOpen, useMapStore } from '../../store/useMapStore.js';
 import CategoryIcon from '../CategoryIcon.jsx';
+import PlaceIllustration from '../panel/PlaceIllustration.jsx';
 import styles from './PlaceRail.module.css';
 
 /** The row of photo cards at the bottom: another way to reach every place. */
@@ -34,6 +35,7 @@ export default function PlaceRail() {
         const { color } = CATEGORIES[place.category];
         return (
           <button key={place.id} type="button" style={{ '--category': color }} aria-current={place.id === selectedId} onClick={() => selectPlace(place.id)}>
+            {!place.photos.length && <PlaceIllustration place={place} />}
             {photos[place.id] && <img crossOrigin="anonymous" src={photos[place.id]} alt="" loading="lazy" draggable="false" />}
             <span className={styles.icon}>
               <CategoryIcon category={place.category} cutout={color} size={13} />

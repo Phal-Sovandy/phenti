@@ -24,7 +24,9 @@ function Photo({ photo, placeName }) {
 export default function Gallery({ place, photos, children }) {
   const track = useRef(null);
   const [index, setIndex] = useState(0);
-  const count = photos.length;
+  // The drawing stands in for photos that we may not be allowed to use, and for all of them until they arrive.
+  const withDrawing = place.showIllustration || !photos.length;
+  const count = photos.length + (withDrawing ? 1 : 0);
 
   const show = (target) => {
     const left = ((target + count) % count) * track.current.clientWidth;
@@ -43,9 +45,10 @@ export default function Gallery({ place, photos, children }) {
   return (
     <div className={styles.gallery}>
       <div ref={track} className={styles.track} tabIndex={0} role="group" aria-label="Gallery" onScroll={handleScroll} onKeyDown={handleKeyDown}>
-        {count ? (
-          photos.map((photo) => <Photo key={photo.file} photo={photo} placeName={place.name} />)
-        ) : (
+        {photos.map((photo) => (
+          <Photo key={photo.file} photo={photo} placeName={place.name} />
+        ))}
+        {withDrawing && (
           <figure>
             <PlaceIllustration place={place} />
             <figcaption>Illustration</figcaption>

@@ -9,11 +9,11 @@ export function useCommonsPhotos(place) {
 
   useEffect(() => {
     let current = true;
-    if (!cache.has(place.id)) cache.set(place.id, fetchCommonsPhotos(place.photos));
+    if (!cache.has(place.id)) cache.set(place.id, place.photos.length ? fetchCommonsPhotos(place.photos) : Promise.resolve([]));
     cache
       .get(place.id)
       .then((photos) => {
-        if (current) setResult({ id: place.id, status: photos.length ? 'ready' : 'failed', photos });
+        if (current) setResult({ id: place.id, status: photos.length || !place.photos.length ? 'ready' : 'failed', photos });
       })
       .catch(() => {
         cache.delete(place.id); // so that the next visit tries again

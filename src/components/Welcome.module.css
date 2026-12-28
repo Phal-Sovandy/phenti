@@ -13,7 +13,7 @@
 }
 
 .welcome[open] { animation: arrive 0.35s ease-out; }
-.welcome::backdrop { background: rgb(12 28 21 / 0.5); }
+.welcome::backdrop { background: rgb(245 245 245 / 0.6); backdrop-filter: blur(3px); }
 
 @keyframes arrive {
   from { opacity: 0; translate: 0 14px; }

@@ -10,8 +10,10 @@ const LOCAL = { url: 'http://localhost:8787', siteKey: '1x00000000000000000000AA
 export const SUGGESTIONS = import.meta.env.DEV ? LOCAL : ONLINE;
 export const SUGGESTIONS_ON = Boolean(SUGGESTIONS.url && SUGGESTIONS.siteKey);
 
-export const SUGGESTION_KINDS = [
-  { kind: 'place', label: 'New place', hint: 'Which place, where is it, and why is it worth a visit?' },
-  { kind: 'correction', label: 'Correction', hint: 'What is wrong, and what should it say?' },
-  { kind: 'idea', label: 'Idea', hint: 'What would you like the map to do?' },
-];
+/** The texts of the form. A correction is made from the page of a place; the other two from the main button. */
+export const SUGGESTION_KINDS = {
+  place: { label: 'New place', field: 'Description', hint: 'What is it like, and why is it worth a visit?' },
+  idea: { label: 'Idea', field: 'Your idea', hint: 'What would you like the map to do?' },
+  correction: { label: 'Correction', field: 'What should change?', hint: 'What is wrong, and what should it say?' },
+};
+export const MAIN_KINDS = ['place', 'idea'];

@@ -21,4 +21,5 @@ export default [
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z]', argsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  { files: ['worker/*.mjs'], languageOptions: { globals: globals.node } },
 ];

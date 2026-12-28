@@ -11,8 +11,9 @@ export function useCardPhotos() {
 
   useEffect(() => {
     let current = true;
-    for (let start = 0; start < PLACES.length; start += FILES_PER_REQUEST) {
-      const places = PLACES.slice(start, start + FILES_PER_REQUEST);
+    const withPhoto = PLACES.filter((place) => place.photos.length);
+    for (let start = 0; start < withPhoto.length; start += FILES_PER_REQUEST) {
+      const places = withPhoto.slice(start, start + FILES_PER_REQUEST);
       fetchCommonsPhotos(places.map((place) => place.photos[0]), CARD_PHOTO_WIDTH)
         .then((found) => {
           if (!current) return;

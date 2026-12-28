@@ -14,7 +14,7 @@ describe('places', () => {
   it.each(PLACES.map((place) => [place.id, place]))('%s is complete', (_, place) => {
     expect(CATEGORIES).toHaveProperty(place.category);
     expect(ILLUSTRATIONS).toHaveProperty(place.illustration);
-    expect(place.photos.length).toBeGreaterThan(0);
+    expect(place.photos.length > 0 || place.showIllustration).toBe(true);
     if (place.hasModel) expect(existsSync(`public/monuments/${place.id}.webp`)).toBe(true);
   });
 

@@ -22,6 +22,8 @@ Places are in `src/data/places.js`; copy one that is similar. Please make sure t
 - the Khmer name is checked by someone who reads Khmer
 - the text is in your own words
 - the photos are on Wikimedia Commons, under a free licence
+- no photo is mainly of a modern statue, monument or building, because its maker can have rights in Cambodia; set
+  `showIllustration: true` and choose a drawing instead
 - travel warnings come from an official source
 
 `projectToMap()` in `src/lib/projection.js` turns longitude and latitude into a position on the map, and

@@ -93,3 +93,23 @@
 .save[aria-pressed='true'] path { fill: currentColor; }
 .actions .primary { background: #b3202c; color: #fff; }
 .actions .primary:hover { background: #941a25; }
+
+/* ---- end of a place ---- */
+.report {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 48px;
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  font-weight: 600;
+}
+.report:hover { background: var(--field); }
+.report path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.aiNote { margin-top: 14px; padding: 12px 15px; border-radius: var(--radius); background: var(--field); font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.aiNote strong { color: var(--ink); }

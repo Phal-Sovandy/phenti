@@ -7,7 +7,8 @@
     "dev": "wrangler d1 execute phenti --local --file schema.sql && wrangler dev --port 8787 --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA",
     "setup": "wrangler d1 execute phenti --remote --file schema.sql",
     "deploy": "wrangler deploy",
-    "read": "wrangler d1 execute phenti --remote --command \"SELECT id, created_at, kind, place_id, name, message FROM suggestions ORDER BY id DESC LIMIT 50\""
+    "telegram": "node setup-telegram.mjs",
+    "read": "wrangler d1 execute phenti --remote --command \"SELECT id, created_at, kind, place_id, new_place, location, name, message FROM suggestions ORDER BY id DESC LIMIT 50\""
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

@@ -252,6 +252,7 @@ export const PLACES = [
     map: [424.5, 606],
     hasModel: false,
     illustration: 'rail',
+    showIllustration: true,
     description:
       'A relaxed riverside city in the middle of the country’s rice bowl, known for French-era shophouses, art and the Phare Ponleu Selpak circus school. Hill temples and caves rise from the fields around it.',
     highlights: [
@@ -269,7 +270,6 @@ export const PLACES = [
     photos: [
       { file: 'Battambang-Norry1.JPG', caption: 'Setting up the bamboo train' },
       { file: 'Phnom Banan temple.jpg', caption: 'Wat Banan' },
-      { file: 'Stairs to Phnom Banan.jpg', caption: 'Naga stairway to Wat Banan' },
     ],
   },
   {
@@ -309,6 +309,7 @@ export const PLACES = [
     map: [884.8, 1024.2],
     hasModel: true,
     illustration: 'palace',
+    showIllustration: true,
     description:
       'The home of Cambodia’s kings since the capital moved to Phnom Penh in the 1860s. Golden roofs and gardens surround the Throne Hall, and the Silver Pagoda next door takes its name from more than 5,000 silver floor tiles.',
     highlights: [
@@ -321,7 +322,6 @@ export const PLACES = [
     duration: '2 hours',
     photos: [
       { file: '20171124 Preah Tineang Phhochani in the Royal Palace, Phnom Penh 4106 DxO.jpg', caption: 'Phochani Pavilion' },
-      { file: '2016 Phnom Penh, Pałac Królewski, Srebrna Pagoda (02).jpg', caption: 'The Silver Pagoda' },
       { file: '2016 Phnom Penh, Pałac Królewski, Phnom Mondop (01).jpg', caption: 'Phnom Mondop' },
     ],
   },
@@ -413,6 +413,7 @@ export const PLACES = [
     map: [642.5, 1243.3],
     hasModel: false,
     illustration: 'hill',
+    showIllustration: true,
     description:
       'A cool plateau about 1,000 metres above the Gulf of Thailand, where the French built a hill station in the 1920s. An old church and the former Bokor Palace hotel still stand in the drifting mist.',
     highlights: [
@@ -425,7 +426,6 @@ export const PLACES = [
     duration: 'Half a day to a day',
     photos: [
       { file: 'Panoramic View from Bokor Hill Station - Near Kampot - Cambodia (48529020882).jpg', caption: 'View from the plateau' },
-      { file: 'Sculpture of Buddhist Goddess Lok Yeay Mao - Bokor Hill Station - Near Kampot - Cambodia (48528860671).jpg', caption: 'Lok Yeay Mao' },
       { file: 'Kirche auf dem Gelände der Bokor Hill Station, Ansicht 1.jpg', caption: 'The old church' },
     ],
   },
@@ -609,7 +609,8 @@ export const PLACES = [
     map: [397.8, 630.7],
     hasModel: false,
     minor: true,
-    illustration: 'hill',
+    illustration: 'pagoda',
+    showIllustration: true,
     description:
       'A limestone hill of temples, caves and wide views over the rice fields. Around sunset, a great stream of wrinkle-lipped bats leaves a cave to hunt insects. The hill also holds the killing caves, a Khmer Rouge execution site that is now a memorial.',
     highlights: [
@@ -627,7 +628,6 @@ export const PLACES = [
     photos: [
       { file: 'Loved the pattern the bats made above the treetop (14541393663).jpg', caption: 'Bats streaming out at dusk near Phnom Sampov' },
       { file: 'View from Phnom Sampeau.jpg', caption: 'The plain seen from the hill' },
-      { file: 'Phnom Sampeau temple.jpg', caption: 'Golden spires on the hill' },
     ],
   },
   {
@@ -640,7 +640,8 @@ export const PLACES = [
     map: [406.8, 650.3],
     hasModel: false,
     minor: true,
-    illustration: 'hill',
+    illustration: 'stairs',
+    showIllustration: true,
     description:
       'Five stone towers stand on a wooded hill south of Battambang, at the top of a long staircase guarded by nagas. The temple was founded in the 11th century and altered in the 12th and 13th. It is the best preserved Khmer temple in the province.',
     highlights: [
@@ -657,7 +658,6 @@ export const PLACES = [
     },
     photos: [
       { file: 'Phnom Banan temple 2.jpg', caption: 'One of the stone towers' },
-      { file: 'Stairs to Phnom Banan.jpg', caption: 'The naga staircase up the hill' },
       { file: 'Phnom Banan temples.JPG', caption: 'Two of the five towers' },
     ],
   },
@@ -731,7 +731,8 @@ export const PLACES = [
     map: [903.7, 731.3],
     hasModel: false,
     minor: true,
-    illustration: 'hill',
+    illustration: 'stairs',
+    showIllustration: true,
     description:
       'The most sacred mountain in Kampong Thom province. A stairway of 809 steps, lined with stone figures, climbs through the trees to a busy hilltop pagoda with shrines and Buddhas carved into the rock. From the top you look out over the rice fields.',
     highlights: [
@@ -743,8 +744,6 @@ export const PLACES = [
     gettingThere: 'About 17 km from Kampong Thom town by tuk-tuk, motorbike or car. A paved road also leads to the top. Stay on the stairs and paths, since landmines remain in the rural province.',
     duration: 'Half a day',
     photos: [
-      { file: 'Stairway to phnom santuk by 2eight dsc3737.jpg', caption: 'The stairway lined with stone figures' },
-      { file: 'Parts of the temple from phnom santuk by 2eight dsc3693.jpg', caption: 'A temple building on the hill' },
       { file: 'Cliff view phnom santuk 05032011133.jpg', caption: 'The view from a cliff on the hill' },
     ],
   },
@@ -837,7 +836,8 @@ export const PLACES = [
     map: [692.6, 757.6],
     hasModel: false,
     minor: true,
-    illustration: 'stilts',
+    illustration: 'floating',
+    showIllustration: true,
     description:
       'A large floating village on the Tonle Sap lake, home to Khmer, Vietnamese, Cham and Chinese families. Its school, police post, fuel station and church all float, and the village moves as the lake grows and shrinks through the year.',
     highlights: [
@@ -849,7 +849,6 @@ export const PLACES = [
     gettingThere: 'About 30 km by road from Pursat through Krakor, then by boat from a pier that moves with the water. The government plans to move some floating homes to land, so ask locally before you travel.',
     duration: 'Half a day',
     photos: [
-      { file: 'Kompong luong catholic church.jpg', caption: 'The floating Catholic church in 2003' },
     ],
   },
 
@@ -865,7 +864,8 @@ export const PLACES = [
     hasModel: false,
     minor: true,
     unescoYear: 2025,
-    illustration: 'brick',
+    illustration: 'memorial',
+    showIllustration: true,
     description:
       'A former secondary school in Phnom Penh that the Khmer Rouge turned into Security Prison 21. An estimated 20,000 people were imprisoned here between 1976 and 1979. The buildings are now a museum and a place of remembrance, so please visit quietly.',
     highlights: [
@@ -876,8 +876,6 @@ export const PLACES = [
     bestTime: 'Open daily, 8:00 to 17:00',
     gettingThere: 'On Street 113 in Boeung Keng Kang, central Phnom Penh, about 2 km south-west of the National Museum in a straight line.',
     photos: [
-      { file: 'One of the buildings of Tuol Sleng (2).JPG', caption: 'One of the former school buildings and the courtyard' },
-      { file: 'Tuol-Sleng-2024.JPG', caption: 'Building A, with memorial graves in front' },
     ],
   },
   {
@@ -891,7 +889,8 @@ export const PLACES = [
     hasModel: false,
     minor: true,
     unescoYear: 2025,
-    illustration: 'wat',
+    illustration: 'memorial',
+    showIllustration: true,
     description:
       'A former orchard where the Khmer Rouge killed thousands of people between 1977 and 1979, most of them brought from the S-21 prison. A memorial stupa now stands among the trees and the mass graves. It is a place of mourning, best visited slowly and in silence.',
     highlights: [
@@ -903,8 +902,6 @@ export const PLACES = [
     gettingThere: 'About 15 km south of central Phnom Penh, around 45 minutes each way by tuk-tuk. Ask the driver to wait for the return trip.',
     duration: 'About 2 hours',
     photos: [
-      { file: 'Stupa Choeung Ek 2.jpg', caption: 'The memorial stupa' },
-      { file: 'Choeung Ek Skulls Stupa (14064576139).jpg', caption: 'The memorial stupa seen from a distance through the trees' },
       { file: '20171125 Staw Choeung Ek Phnom Penh 4298 DxO.jpg', caption: 'The pond at Choeung Ek' },
     ],
   },
@@ -919,6 +916,7 @@ export const PLACES = [
     hasModel: false,
     minor: true,
     illustration: 'brick',
+    showIllustration: true,
     description:
       'An 11th-century temple on a 133-metre hill above the rice fields of Takeo. King Suryavarman I built it, mainly for the god Shiva. Bombing in the early 1970s left parts of it in ruins, and an active Buddhist monastery now stands beside the old walls.',
     highlights: [
@@ -932,7 +930,6 @@ export const PLACES = [
     photos: [
       { file: 'Phnom Chisor 4012.jpg', caption: 'The Angkor-period temple on the summit' },
       { file: 'Phnom Chisor 4003.jpg', caption: 'Temple walls and a ruined tower' },
-      { file: 'Phnom Chisor 3985.jpg', caption: 'A Buddhist building on the summit' },
     ],
   },
   {
@@ -974,7 +971,8 @@ export const PLACES = [
     map: [685.3, 1290.5],
     hasModel: false,
     minor: true,
-    illustration: 'river',
+    illustration: 'riverside',
+    showIllustration: true,
     description:
       'A riverside town with 19th-century French colonial streets, about five kilometres from the sea. People come to slow down, take a boat out in the evening and visit the farms that grow Kampot pepper, which has had protected status in the European Union since 2016.',
     highlights: [
@@ -988,7 +986,6 @@ export const PLACES = [
     photos: [
       { file: 'Kampot Riverfront Scene - Kampot - Cambodia (48501740381).jpg', caption: 'Boats on the Kampot riverfront' },
       { file: '03-La Plantation Pepper Farm, Kampot Province-nX-9.jpg', caption: 'Pepper vines at La Plantation farm' },
-      { file: '2022.08-516-214ap1 sculpture, monument Durian Roundabout,Kampot,KH sat20aug2022-1556h.jpg', caption: 'The Durian Roundabout' },
     ],
   },
   {
@@ -1137,7 +1134,8 @@ export const PLACES = [
     map: [1026.2, 915.2],
     hasModel: false,
     minor: true,
-    illustration: 'river',
+    illustration: 'bamboo',
+    showIllustration: true,
     description:
       'A relaxed provincial capital on the Mekong, with French colonial buildings and a long modern bridge across the river. South of town, a bamboo bridge about 800 metres long has traditionally been built by hand each dry season to reach the island of Koh Paen.',
     highlights: [
@@ -1150,7 +1148,6 @@ export const PLACES = [
     duration: '1 day',
     photos: [
       { file: '02-Bamboo Bridge, Kampong Cham-nX-1.jpg', caption: 'The bamboo bridge to Koh Paen' },
-      { file: 'Kizuna Bridge 2020.jpg', caption: 'Kizuna Bridge over the Mekong' },
     ],
   },
   {
@@ -1163,7 +1160,8 @@ export const PLACES = [
     map: [1019.9, 912.8],
     hasModel: false,
     minor: true,
-    illustration: 'wat',
+    illustration: 'gate',
+    showIllustration: true,
     description:
       'An Angkor-era temple with a working Buddhist pagoda built right into it. A brightly painted prayer hall joins the old stone entrance to the central shrine, which was later given a stupa-shaped roof. Scholars have dated the temple to between the 10th and 12th centuries.',
     highlights: [
@@ -1176,7 +1174,6 @@ export const PLACES = [
     duration: '1 to 2 hours',
     photos: [
       { file: 'Wat Nokor - Entrada.jpg', caption: 'Stone entrance gate of Wat Nokor' },
-      { file: 'Wat Nokor - Diferents èpoques.jpg', caption: 'Old stone wall with the stupa and pagoda roof behind' },
       { file: 'VatNokor 01.jpg', caption: 'Carved gateway at Wat Nokor' },
     ],
   },
@@ -1190,7 +1187,8 @@ export const PLACES = [
     map: [1043.6, 867.2],
     hasModel: false,
     minor: true,
-    illustration: 'brick',
+    illustration: 'pagoda',
+    showIllustration: true,
     description:
       'A hilltop monastery with wide views over the Mekong. Beside the modern pagoda stand a brick temple and a small stone cell from the 7th and 8th centuries, before Angkor. A Sanskrit inscription on the brick temple’s doorframe praises King Bhavavarman.',
     highlights: [
@@ -1204,7 +1202,6 @@ export const PLACES = [
     photos: [
       { file: 'View from Han Chey Temple direction Khum Trea - panoramio.jpg', caption: 'The Mekong seen from the hill' },
       { file: 'Han Chey Temple - panoramio.jpg', caption: 'The old brick temple beside the pagoda' },
-      { file: 'Wat Hanchey Foto 4.jpg', caption: 'Shrines in the hilltop monastery' },
     ],
   },
   {
@@ -1217,7 +1214,8 @@ export const PLACES = [
     map: [1484.6, 766.3],
     hasModel: false,
     minor: true,
-    illustration: 'hill',
+    illustration: 'greenhills',
+    showIllustration: true,
     description:
       'The small capital of Mondulkiri sits in rolling hills, with cooler nights than the lowlands. It is the base for forest walks, waterfalls and visits to Bunong communities. Nearby, the Elephant Valley Project lets visitors watch elephants roam, with no riding, feeding or bathing.',
     highlights: [
@@ -1231,7 +1229,6 @@ export const PLACES = [
     photos: [
       { file: 'Mondulkiri province Northeastern Cambodia.jpg', caption: 'Hills in Mondulkiri province' },
       { file: 'Mondul Kiri Cambodia 3210.jpg', caption: 'Countryside near Sen Monorom' },
-      { file: 'Saen Monourom Mondul Kiri Cambodia 3067.jpg', caption: 'The kouprey monument, a town landmark' },
     ],
   },
   {

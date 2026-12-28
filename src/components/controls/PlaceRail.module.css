@@ -29,7 +29,7 @@
   transition: translate 0.2s, box-shadow 0.2s;
 }
 
-.rail img {
+.rail :is(img, button > svg) {
   position: absolute;
   inset: 0;
   width: 100%;

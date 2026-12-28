@@ -1,0 +1,45 @@
+.art { position: relative; flex: 0 0 40%; overflow: hidden; background: #e9e6da; color: #fff; }
+.art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(8 20 14 / 0.35), transparent 28% 68%, rgb(8 20 14 / 0.7));
+}
+
+/* A point: the place that the pin marks. */
+.map { position: absolute; top: 56%; left: 50%; }
+.map img { position: absolute; max-width: none; }
+
+.path { position: absolute; left: -150px; width: 150px; height: 150px; overflow: visible; filter: drop-shadow(0 1px 2px rgb(8 20 14 / 0.5)); }
+.path path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 8 11; }
+.path circle { fill: #fff; }
+
+.pin {
+  position: absolute;
+  top: -142px;
+  left: -61px;
+  width: 122px;
+  height: 144px;
+  filter: drop-shadow(0 6px 6px rgb(8 20 14 / 0.4));
+  transform-origin: 50% 97%;
+  animation: drop 0.35s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.shape { fill: var(--pin); stroke: #fff; stroke-width: 2.2; }
+.sign { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-22px) scale(0.85); }
+}
+
+.logo { position: absolute; z-index: 1; top: 18px; left: 20px; height: 52px; filter: drop-shadow(0 1px 3px rgb(8 20 14 / 0.6)); }
+.art p { position: absolute; z-index: 1; inset: auto 20px 16px; font-size: 19px; font-weight: 700; line-height: 1.25; text-shadow: 0 1px 6px rgb(8 20 14 / 0.6); }
+
+/* On phones the picture is a strip above the form. */
+@media (max-width: 760px) {
+  .art { flex: 0 0 128px; }
+  .map { top: 88%; left: 62%; }
+  .pin { top: -98px; left: -42px; width: 84px; height: 99px; }
+  .path { scale: 0.7; transform-origin: 100% 0; }
+  .logo { top: 12px; left: 16px; height: 38px; }
+  .art p { inset: auto 54% 10px 16px; font-size: 16px; }
+}

@@ -47,6 +47,10 @@ export default function AboutMap() {
       <h3>Sources</h3>
       <ul>
         <li>
+          Texts about the places by Claude, an AI, from web searches and pages such as Wikipedia, UNESCO, travel guides
+          and news. They may contain mistakes.
+        </li>
+        <li>
           Mountains from real elevation data at about 450 m detail, by Jonathan de Ferranti,{' '}
           <Link href="http://viewfinderpanoramas.org">Viewfinder Panoramas</Link>. Heights are exaggerated.
         </li>

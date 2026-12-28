@@ -28,6 +28,17 @@ To see what was stored: `npx wrangler d1 execute phenti --local --command "SELEC
 
 The form stays hidden on the published site until step 7.
 
+## Get a Telegram message for each suggestion
+
+1. In Telegram, open [@BotFather](https://t.me/BotFather), send `/newbot` and follow the steps. It gives you a token.
+2. Run `npm run telegram` and paste the token. Then open the link it shows and press **Start**.
+
+The token is a password for the bot: keep it out of files and chats. To stop the messages, run
+`npx wrangler secret delete TELEGRAM_BOT_TOKEN`. Suggestions are always stored, even when Telegram is down.
+
+If your database is from before the New place fields, add them once:
+`npx wrangler d1 execute phenti --remote --command "ALTER TABLE suggestions ADD COLUMN new_place TEXT; ALTER TABLE suggestions ADD COLUMN location TEXT"`
+
 ## Read and delete suggestions
 
 ```bash

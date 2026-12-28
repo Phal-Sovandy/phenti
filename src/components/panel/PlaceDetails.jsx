@@ -51,6 +51,19 @@ function PhotoLinks({ photos }) {
   );
 }
 
+/** Keep this true: change it when the way the texts are made changes. */
+function AiNote() {
+  return (
+    <aside className={styles.aiNote}>
+      <strong>Written with AI</strong>
+      <p>
+        Claude, an AI, searched the web, read pages such as Wikipedia, UNESCO, travel guides and news, and summed them
+        up here. Not every detail was checked by a person, and times and seasons are estimates, so mistakes are possible.
+      </p>
+    </aside>
+  );
+}
+
 function SaveButton({ place }) {
   const saved = useMapStore((state) => state.savedIds.includes(place.id));
   const toggleSaved = useMapStore((state) => state.toggleSaved);
@@ -117,10 +130,14 @@ export default function PlaceDetails({ place }) {
         <Facts place={place} />
         {status === 'failed' && <PhotoLinks photos={place.photos} />}
         {SUGGESTIONS_ON && (
-          <button type="button" className={styles.linkButton} onClick={() => openSuggest(place.id)}>
-            Something wrong or missing? Tell us
+          <button type="button" className={styles.report} onClick={() => openSuggest(place.id)}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M5 21V4M5 4h13l-3 4.500 3 4.500H5" />
+            </svg>
+            Report something wrong
           </button>
         )}
+        <AiNote />
       </div>
       <div className={styles.actions}>
         <a

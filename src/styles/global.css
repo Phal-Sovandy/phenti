@@ -1,13 +1,13 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light; /* always, also when the device is in dark mode */
 
-  --surface: light-dark(#fff, #13201b);
-  --field: light-dark(#eff4ef, #1d2e27);
-  --ink: light-dark(#16271f, #eef4ee);
-  --ink-soft: light-dark(#4d6157, #a9bcb0);
-  --line: light-dark(#dbe4dd, #2b3d34);
-  --accent: light-dark(#b3202c, #e2525a);
-  --warning: light-dark(#fde9e6, #4a1f22);
+  --surface: #f5f5f5; /* white smoke */
+  --field: #e7ebe7;
+  --ink: #16271f;
+  --ink-soft: #4d6157;
+  --line: #d5ddd7;
+  --accent: #b3202c;
+  --warning: #fde9e6;
 
   --temple: #a8401f;
   --nature: #1e7145;
